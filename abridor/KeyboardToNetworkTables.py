@@ -26,7 +26,7 @@ def main():
 
     print("Setting up NetworkTables client")
     networkTables.startClient("KeyboardToNT")
-    networkTables.setServer("172.30.0.1")
+    networkTables.setServer("10.11.56.200")
     networkTables.startDSClient()
 
     print("Waiting for connection to NetworkTables server...")
