@@ -3,6 +3,7 @@ import keyboard
 import time
 from threading import Timer
 
+
 def main():
     def release_key(key_name: str) -> None:
         print(f"Sending: {key_name} -> {False}")
@@ -15,7 +16,7 @@ def main():
         timer.start()
 
     def on_action(event: keyboard.KeyboardEvent):
-        if (event.name == "/"):
+        if event.name == "/":
             return
         value = event.event_type == keyboard.KEY_DOWN
         if value:
@@ -26,11 +27,10 @@ def main():
 
     print("Setting up NetworkTables client")
     networkTables.startClient("KeyboardToNT")
-    networkTables.setServer("10.11.56.200")
+    networkTables.setServer("10.11.56.12")
     networkTables.startDSClient()
-
-    print("Waiting for connection to NetworkTables server...")
     while not networkTables.isConnected():
+        print("Waiting for connection to NetworkTables server...")
         time.sleep(0.1)
 
     print("Connected!")
@@ -39,5 +39,6 @@ def main():
     keyboard.hook(lambda e: on_action(e))
     keyboard.wait()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
