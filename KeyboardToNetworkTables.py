@@ -1,4 +1,4 @@
-import networktables as networkTablesCore
+import ntcore as networkTablesCore
 import keyboard
 import time
 from threading import Timer
@@ -23,11 +23,11 @@ def main():
             key_name = "numpad" + event.name if event.is_keypad else event.name.lower()
             timed_keypress(key_name, 0.100)
 
-    networkTables = networkTablesCore.NetworkTablesInstance.getDefault()
+    networkTables = networkTablesCore.NetworkTableInstance.getDefault()
 
     print("Setting up NetworkTables client")
-    networkTables.startClient("KeyboardToNT")
-    networkTables.setServer("10.11.56.12")
+    networkTables.startClient4("KeyboardToNT")
+    networkTables.setServer("10.11.56.200")
     networkTables.startDSClient()
     while not networkTables.isConnected():
         print("Waiting for connection to NetworkTables server...")
